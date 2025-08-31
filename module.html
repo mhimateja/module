@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recipe Card</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f9f9f9; margin: 0; }
+  .card { max-width: 600px; margin: 2rem auto; background: #fff; padding: 1.5rem;
+          border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+  h1 { text-align: center; color: #2c3e50; }
+  img { width: 100%; border-radius: 10px; }
+  .meta { margin: 1rem 0; font-weight: bold; }
+  .ingredients, .steps { margin: 1rem 0; display: none; }
+  li:hover { color: #27ae60; cursor: pointer; }
+  .progress { background: #eee; border-radius: 10px; overflow: hidden; margin: 1rem 0; }
+  .bar { height: 10px; width: 0; background: #27ae60; transition: width 0.5s; }
+  button { padding: 0.6rem 1rem; margin: 0.3rem; border: none; border-radius: 8px;
+           cursor: pointer; background: #2980b9; color: white; }
+  button:hover { background: #3498db; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>🍫 Chocolate Cake</h1>
+    <img src="https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg" alt="Chocolate Cake">
+    <p class="meta">⏱ Prep Time: 45 mins | 🍽 Serves: 6</p>
+
+    <button onclick="toggleSection('ingredients')">Show Ingredients</button>
+    <button onclick="toggleSection('steps')">Show Steps</button>
+
+    <ul class="ingredients">
+      <li>2 cups flour</li>
+      <li>1 cup sugar</li>
+      <li>1 cup cocoa powder</li>
+      <li>2 eggs</li>
+    </ul>
+
+    <ol class="steps">
+      <li>Preheat oven to 180°C</li>
+      <li>Mix dry ingredients</li>
+      <li>Add eggs and milk</li>
+      <li>Bake for 30 mins</li>
+    </ol>
+
+    <div class="progress"><div class="bar"></div></div>
+    <button onclick="startCooking()">Start Cooking</button>
+    <button onclick="nextStep()">Next Step</button>
+  </div>
+
+<script>
+  function toggleSection(className) {
+    document.querySelector('.' + className).style.display =
+      document.querySelector('.' + className).style.display === "block" ? "none" : "block";
+  }
+
+  let currentStep = 0;
+  function startCooking() {
+    currentStep = 0;
+    highlightStep();
+  }
+  function nextStep() {
+    currentStep++;
+    highlightStep();
+  }
+  function highlightStep() {
+    let steps = document.querySelectorAll('.steps li');
+    steps.forEach((s,i)=> s.style.background = i===currentStep ? "#dff9fb":"transparent");
+    document.querySelector('.bar').style.width = ((currentStep+1)/steps.length)*100 + "%";
+  }
+</script>
+</body>
+</html>
